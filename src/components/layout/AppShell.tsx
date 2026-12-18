@@ -21,7 +21,7 @@ const navItems: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/screening", label: "Screen", icon: Activity },
   { href: "/sniper", label: "Sniper", icon: Zap },
-  { href: "/ai-trading", label: "AI", icon: Bot },
+  { href: "/ai-trading", label: "Futures AI", icon: Bot },
   { href: "/portfolio", label: "Portfolio", icon: WalletCards },
   { href: "/market", label: "Market", icon: Newspaper },
   { href: "/settings", label: "Settings", icon: Settings },
