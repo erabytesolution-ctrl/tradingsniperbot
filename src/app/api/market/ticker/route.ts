@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { getRedis } from "@/lib/redis";
 import type { MarketTicker } from "@/types/data";
 
@@ -12,6 +12,7 @@ function isMarketTicker(value: unknown): value is MarketTicker {
 }
 
 export async function GET(request: NextRequest) {
+  await connection();
   const symbol = request.nextUrl.searchParams.get("symbol")?.toUpperCase();
   if (!symbol) return NextResponse.json({ error: "symbol query parameter is required" }, { status: 400 });
 
@@ -28,6 +29,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  await connection();
   if (process.env.MARKET_INGEST_SECRET && request.headers.get("x-ingest-secret") !== process.env.MARKET_INGEST_SECRET) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

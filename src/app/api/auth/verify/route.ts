@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 import nacl from "tweetnacl";
 import { getRedis } from "@/lib/redis";
@@ -6,6 +6,7 @@ import { createSession } from "@/lib/auth";
 import { getDatabase } from "@/lib/database";
 
 export async function POST(request: NextRequest) {
+  await connection();
   let body: unknown;
   try {
     body = await request.json();

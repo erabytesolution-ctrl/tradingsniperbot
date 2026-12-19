@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getRedis } from "@/lib/redis";
 import { getDatabase } from "@/lib/database";
 import type { MarketTicker } from "@/types/data";
@@ -16,6 +16,7 @@ const ASSETS: ReadonlyArray<{ id: keyof CoinGeckoResponse; symbol: "SOL" | "JUP"
 ];
 
 export async function GET() {
+  await connection();
   const redis = getRedis();
   const circuitKey = "market:coingecko:circuit-open";
   const circuitOpen = await redis.get<boolean>(circuitKey);

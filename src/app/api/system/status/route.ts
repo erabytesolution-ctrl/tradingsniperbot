@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getDatabase } from "@/lib/database";
 import { getRedis } from "@/lib/redis";
 import type { DataServiceStatus } from "@/types/data";
 
 export async function GET() {
+  await connection();
   const statuses: {
     neon: DataServiceStatus;
     redis: DataServiceStatus;

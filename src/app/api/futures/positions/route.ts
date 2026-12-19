@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { getRedis } from "@/lib/redis";
 import { auditEvent, enforceDailyExposure, enforceRequestRateLimit } from "@/lib/execution-safety";
 import { getDatabase } from "@/lib/database";
 
 export async function GET() {
+  await connection();
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const executionMode = process.env.FUTURES_EXECUTION_MODE?.toUpperCase() === "TESTNET" ? "TESTNET_APPROVAL_ONLY" : "APPROVAL_ONLY";
@@ -23,6 +24,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  await connection();
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const executionMode = process.env.FUTURES_EXECUTION_MODE?.toUpperCase() === "TESTNET" ? "TESTNET_APPROVAL_ONLY" : "APPROVAL_ONLY";

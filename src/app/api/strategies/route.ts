@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { getDatabase } from "@/lib/database";
 
@@ -28,6 +28,7 @@ function validateStrategy(body: StrategyPayload): string | null {
 }
 
 export async function GET() {
+  await connection();
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const sql = getDatabase();
@@ -42,6 +43,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  await connection();
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 

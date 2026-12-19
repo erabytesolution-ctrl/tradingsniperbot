@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 import { getRedis } from "@/lib/redis";
 
 export async function POST(request: NextRequest) {
+  await connection();
   let body: unknown;
   try {
     body = await request.json();
