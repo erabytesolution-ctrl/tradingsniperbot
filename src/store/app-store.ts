@@ -19,6 +19,8 @@ interface AppState {
   toggleStrategy: (id: string) => void;
   deleteStrategy: (id: string) => void;
   addStrategy: (strategy: Strategy) => void;
+  setSolBalance: (balance: number) => void;
+  setSolPrice: (price: number) => void;
 }
 
 const initialQuotes: TokenQuote[] = [
@@ -56,4 +58,6 @@ export const useAppStore = create<AppState>((set) => ({
   })),
   deleteStrategy: (id) => set((state) => ({ strategies: state.strategies.filter((strategy) => strategy.id !== id) })),
   addStrategy: (strategy) => set((state) => ({ strategies: [strategy, ...state.strategies] })),
+  setSolBalance: (balance) => set({ solBalance: balance }),
+  setSolPrice: (price) => set({ solPrice: price }),
 }));

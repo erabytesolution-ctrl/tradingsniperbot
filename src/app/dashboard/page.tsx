@@ -3,10 +3,39 @@
 import { ArrowDownRight, ArrowUpRight, Bot, Play, Pause, Wallet } from "lucide-react";
 import { Card } from "@/components/ui/Primitives";
 import { useAppStore } from "@/store/app-store";
+import { useEffect } from "react";
 
 export default function DashboardPage() {
   const botRunning = useAppStore((state) => state.botRunning);
   const toggleBot = useAppStore((state) => state.toggleBot);
+
+  useEffect(() => {
+    const loadControl = async () => {
+      try {
+        const response = await fetch("/api/trading/control", { cache: "no-store" });
+        if (!response.ok) return;
+        const payload = await response.json() as { killSwitchEnabled: boolean };
+        useAppStore.setState({ botRunning: !payload.killSwitchEnabled });
+      } catch {
+        return;
+      }
+    };
+    void loadControl();
+  }, []);
+
+  const toggleTrading = async () => {
+    const nextRunning = !botRunning;
+    toggleBot();
+    try {
+      await fetch("/api/trading/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: !nextRunning }),
+      });
+    } catch {
+      toggleBot();
+    }
+  };
 
   const kpis = [
     { label: "Portfolio Value", value: "$10,642.50", sub: "52.12 SOL", icon: Wallet, color: "text-[#F3E5AB]" },
@@ -19,7 +48,7 @@ export default function DashboardPage() {
     <div className="mx-auto max-w-7xl p-4 md:p-6">
       <div className="mb-5 flex items-end justify-between">
         <div><p className="text-xs text-zinc-500">Terminal / Overview</p><h1 className="mt-1 text-xl font-bold md:text-2xl">Good evening, Trader</h1></div>
-        <button type="button" onClick={toggleBot} className={`flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold ${botRunning ? "bg-[#D4AF37] text-black" : "border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#F3E5AB]"}`}>
+        <button type="button" onClick={() => void toggleTrading()} className={`flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold ${botRunning ? "bg-[#D4AF37] text-black" : "border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#F3E5AB]"}`}>
           {botRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{botRunning ? "Running" : "Paused"}
         </button>
       </div>

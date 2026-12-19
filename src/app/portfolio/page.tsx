@@ -4,9 +4,12 @@ import { useState } from "react";
 import { Copy, Download, Landmark, WalletCards } from "lucide-react";
 import { Card } from "@/components/ui/Primitives";
 import { useAppStore } from "@/store/app-store";
+import { useWallet } from "@/providers/WalletContext";
 
 export default function PortfolioPage() {
   const holdings = useAppStore((state) => state.holdings);
+  const solBalance = useAppStore((state) => state.solBalance);
+  const { publicKey, connected } = useWallet();
   const [modal, setModal] = useState<"deposit" | null>(null);
 
   return (
@@ -14,7 +17,7 @@ export default function PortfolioPage() {
       <div className="mb-5"><p className="text-xs text-zinc-500">Assets / Portfolio</p><h1 className="mt-1 text-xl font-bold">Portfolio</h1></div>
       <div className="grid gap-3 md:grid-cols-2">
         {[
-          { title: "Solflare Main Wallet", address: "7Fdx...Sn1P", balance: "42.681 SOL", icon: WalletCards },
+          { title: "Solflare Main Wallet", address: connected && publicKey ? `${publicKey.slice(0, 4)}...${publicKey.slice(-4)}` : "Not connected", balance: `${solBalance.toFixed(3)} SOL`, icon: WalletCards },
           { title: "Dedicated Bot Wallet", address: "3Qva...Bot9", balance: "9.428 SOL", icon: Landmark },
         ].map((wallet) => {
           const Icon = wallet.icon;

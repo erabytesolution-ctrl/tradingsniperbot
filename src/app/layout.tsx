@@ -5,6 +5,7 @@ import "./globals.css";
 import { WalletProvider } from "@/providers/WalletContext";
 import { AppShell } from "@/components/layout/AppShell";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
+import "@solana/wallet-adapter-react-ui/styles.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
